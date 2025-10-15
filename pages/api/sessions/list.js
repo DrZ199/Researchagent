@@ -8,8 +8,8 @@ export default async function handler(req, res) {
   try {
     const { limit = 50, offset = 0 } = req.query;
 
-    const parsedLimit = Math.min(parseInt(limit) || 50, 100);
-    const parsedOffset = parseInt(offset) || 0;
+    const parsedLimit = Math.min(parseInt(limit, 10) || 50, 100);
+    const parsedOffset = parseInt(offset, 10) || 0;
 
     const { data, error, count } = await supabase
       .from('research_sessions')
@@ -19,7 +19,9 @@ export default async function handler(req, res) {
 
     if (error) {
       console.error('Database error:', error);
-      return res.status(500).json({ error: 'Database error', message: error.message });
+      return res
+        .status(500)
+        .json({ error: 'Database error', message: error.message });
     }
 
     return res.status(200).json({
@@ -30,6 +32,8 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('API Error:', error);
-    return res.status(500).json({ error: 'Internal server error', message: error.message });
+    return res
+      .status(500)
+      .json({ error: 'Internal server error', message: error.message });
   }
 }

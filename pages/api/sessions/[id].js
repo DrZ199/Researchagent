@@ -27,21 +27,27 @@ export default async function handler(req, res) {
       .eq('session_id', id)
       .order('created_at', { ascending: true });
 
-    if (sourcesError) throw sourcesError;
+    if (sourcesError) {
+      throw sourcesError;
+    }
 
     const { data: findings, error: findingsError } = await supabase
       .from('findings')
-      .select(`
+      .select(
+        `
         *,
         evidence (
           *,
           sources (title, url)
         )
-      `)
+      `
+      )
       .eq('session_id', id)
       .order('rank', { ascending: true });
 
-    if (findingsError) throw findingsError;
+    if (findingsError) {
+      throw findingsError;
+    }
 
     const formattedFindings = findings.map(finding => ({
       id: finding.id,
@@ -63,6 +69,8 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('API Error:', error);
-    return res.status(500).json({ error: 'Internal server error', message: error.message });
+    return res
+      .status(500)
+      .json({ error: 'Internal server error', message: error.message });
   }
 }

@@ -3,14 +3,21 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 
-export default function AddSourceModal({ isOpen, onClose, sessionId, onSuccess }) {
+export default function AddSourceModal({
+  isOpen,
+  onClose,
+  sessionId,
+  onSuccess
+}) {
   const [tab, setTab] = useState('pdf');
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleFileUpload = async (e) => {
+  const handleFileUpload = async e => {
     const file = e.target.files[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     setLoading(true);
 
@@ -25,7 +32,9 @@ export default function AddSourceModal({ isOpen, onClose, sessionId, onSuccess }
       });
 
       if (response.ok) {
-        onSuccess && onSuccess();
+        if (onSuccess) {
+          onSuccess();
+        }
         onClose();
       }
     } catch (error) {
@@ -36,7 +45,9 @@ export default function AddSourceModal({ isOpen, onClose, sessionId, onSuccess }
   };
 
   const handleAddURL = async () => {
-    if (!url) return;
+    if (!url) {
+      return;
+    }
 
     setLoading(true);
 
@@ -48,7 +59,9 @@ export default function AddSourceModal({ isOpen, onClose, sessionId, onSuccess }
       });
 
       if (response.ok) {
-        onSuccess && onSuccess();
+        if (onSuccess) {
+          onSuccess();
+        }
         onClose();
         setUrl('');
       }
@@ -66,7 +79,7 @@ export default function AddSourceModal({ isOpen, onClose, sessionId, onSuccess }
           <DialogTitle>Add Source</DialogTitle>
         </DialogHeader>
 
-        <div className="flex gap-2 border-b mb-4">
+        <div className='flex gap-2 border-b mb-4'>
           <button
             onClick={() => setTab('pdf')}
             className={`px-4 py-2 ${tab === 'pdf' ? 'border-b-2 border-primary font-medium' : 'text-gray-500'}`}
@@ -83,29 +96,33 @@ export default function AddSourceModal({ isOpen, onClose, sessionId, onSuccess }
 
         {tab === 'pdf' ? (
           <div>
-            <label className="block w-full border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:bg-gray-50">
+            <label className='block w-full border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:bg-gray-50'>
               <input
-                type="file"
-                accept=".pdf"
-                className="hidden"
+                type='file'
+                accept='.pdf'
+                className='hidden'
                 onChange={handleFileUpload}
                 disabled={loading}
               />
-              <p className="text-sm text-gray-600">
+              <p className='text-sm text-gray-600'>
                 {loading ? 'Uploading...' : 'Choose PDF file or drag here'}
               </p>
-              <p className="text-xs text-gray-400 mt-2">PDF only, max 10MB</p>
+              <p className='text-xs text-gray-400 mt-2'>PDF only, max 10MB</p>
             </label>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className='space-y-4'>
             <Input
-              placeholder="https://example.com/paper.pdf"
+              placeholder='https://example.com/paper.pdf'
               value={url}
-              onChange={(e) => setUrl(e.target.value)}
+              onChange={e => setUrl(e.target.value)}
               disabled={loading}
             />
-            <Button onClick={handleAddURL} disabled={loading || !url} className="w-full">
+            <Button
+              onClick={handleAddURL}
+              disabled={loading || !url}
+              className='w-full'
+            >
               {loading ? 'Adding...' : 'Add URL'}
             </Button>
           </div>

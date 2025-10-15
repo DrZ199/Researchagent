@@ -5,15 +5,15 @@ import { checkRateLimit } from '../../lib/rate-limiter';
 
 export const config = {
   api: {
-    bodyParser: false,
-  },
+    bodyParser: false
+  }
 };
 
 async function parseMultipartForm(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let fileBuffer = null;
-    let fields = {};
+    const fields = {};
     let boundary = null;
 
     const contentType = req.headers['content-type'];
@@ -96,16 +96,17 @@ export default async function handler(req, res) {
     const filename = `${fields.session_id}_${Date.now()}.pdf`;
     const filePath = `${fields.session_id}/${filename}`;
 
-    const { data: uploadData, error: uploadError } = await supabaseAdmin
-      .storage
+    const { error: uploadError } = await supabaseAdmin.storage
       .from('research-pdfs')
       .upload(filePath, file, {
-        contentType: 'application/pdf',
+        contentType: 'application/pdf'
       });
 
     if (uploadError) {
       console.error('Upload error:', uploadError);
-      return res.status(500).json({ error: 'File upload failed', message: uploadError.message });
+      return res
+        .status(500)
+        .json({ error: 'File upload failed', message: uploadError.message });
     }
 
     let pdfData;
@@ -120,20 +121,25 @@ export default async function handler(req, res) {
 
     const { data: source, error: sourceError } = await supabase
       .from('sources')
-      .insert([{
-        session_id: fields.session_id,
-        type: 'pdf',
-        title,
-        file_path: filePath,
-        authors: pdfData.metadata.author,
-        metadata: pdfData.metadata
-      }])
+      .insert([
+        {
+          session_id: fields.session_id,
+          type: 'pdf',
+          title,
+          file_path: filePath,
+          authors: pdfData.metadata.author,
+          metadata: pdfData.metadata
+        }
+      ])
       .select()
       .single();
 
     if (sourceError) {
       console.error('Source insert error:', sourceError);
-      return res.status(500).json({ error: 'Failed to create source record', message: sourceError.message });
+      return res.status(500).json({
+        error: 'Failed to create source record',
+        message: sourceError.message
+      });
     }
 
     const chunks = chunkText(pdfData.text);
