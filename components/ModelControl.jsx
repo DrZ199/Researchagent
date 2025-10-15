@@ -1,12 +1,26 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
 import { Button } from './ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from './ui/select';
 import { Slider } from './ui/slider';
 
-export default function ModelControl({ isOpen, onClose, sessionId, currentModel, currentTemperature }) {
+export default function ModelControl({
+  isOpen,
+  onClose,
+  _sessionId,
+  currentModel,
+  currentTemperature
+}) {
   const [models, setModels] = useState([]);
-  const [selectedModel, setSelectedModel] = useState(currentModel || 'free-ephemeral');
+  const [selectedModel, setSelectedModel] = useState(
+    currentModel || 'free-ephemeral'
+  );
   const [temperature, setTemperature] = useState(currentTemperature || 0.2);
 
   useEffect(() => {
@@ -36,9 +50,9 @@ export default function ModelControl({ isOpen, onClose, sessionId, currentModel,
           <DialogTitle>Model Settings</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className='space-y-6'>
           <div>
-            <label className="text-sm font-medium mb-2 block">AI Model</label>
+            <label className='text-sm font-medium mb-2 block'>AI Model</label>
             <Select value={selectedModel} onValueChange={setSelectedModel}>
               <SelectTrigger>
                 <SelectValue />
@@ -54,7 +68,7 @@ export default function ModelControl({ isOpen, onClose, sessionId, currentModel,
           </div>
 
           <div>
-            <label className="text-sm font-medium mb-2 block">
+            <label className='text-sm font-medium mb-2 block'>
               Temperature: {temperature.toFixed(1)}
             </label>
             <Slider
@@ -64,15 +78,19 @@ export default function ModelControl({ isOpen, onClose, sessionId, currentModel,
               max={1}
               step={0.1}
             />
-            <div className="flex justify-between text-xs text-gray-500 mt-1">
+            <div className='flex justify-between text-xs text-gray-500 mt-1'>
               <span>Precise</span>
               <span>Creative</span>
             </div>
           </div>
 
-          <div className="flex gap-2">
-            <Button onClick={handleSave} className="flex-1">Apply</Button>
-            <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <div className='flex gap-2'>
+            <Button onClick={handleSave} className='flex-1'>
+              Apply
+            </Button>
+            <Button variant='outline' onClick={onClose}>
+              Cancel
+            </Button>
           </div>
         </div>
       </DialogContent>

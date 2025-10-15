@@ -2,13 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['openrouter.ai'],
-  },
-  env: {
-    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
-    NEXT_PUBLIC_SUPABASE_URL: process.env.SUPABASE_URL,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
-  },
-}
+    domains: ['openrouter.ai']
+  }
+  // Environment variables are automatically exposed if they start with NEXT_PUBLIC_
+  // Private environment variables should NOT be exposed to the client
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

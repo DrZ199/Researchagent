@@ -1,6 +1,10 @@
 import { supabaseAdmin } from '../../lib/supabase';
 import { callOpenRouter } from '../../lib/openrouter';
-import { EXTRACT_EVIDENCE_SYSTEM, EXTRACT_EVIDENCE_USER, buildPrompt } from '../../lib/prompts';
+import {
+  EXTRACT_EVIDENCE_SYSTEM,
+  EXTRACT_EVIDENCE_USER,
+  buildPrompt
+} from '../../lib/prompts';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -11,7 +15,9 @@ export default async function handler(req, res) {
     const { source_id, finding_statement } = req.body;
 
     if (!source_id || !finding_statement) {
-      return res.status(400).json({ error: 'Missing required fields: source_id, finding_statement' });
+      return res.status(400).json({
+        error: 'Missing required fields: source_id, finding_statement'
+      });
     }
 
     const { data: chunks, error: chunksError } = await supabaseAdmin
@@ -20,10 +26,14 @@ export default async function handler(req, res) {
       .eq('source_id', source_id)
       .order('chunk_index', { ascending: true });
 
-    if (chunksError) throw chunksError;
+    if (chunksError) {
+      throw chunksError;
+    }
 
     if (!chunks || chunks.length === 0) {
-      return res.status(404).json({ error: 'No content found for this source' });
+      return res
+        .status(404)
+        .json({ error: 'No content found for this source' });
     }
 
     const sourceText = chunks.map(c => c.chunk_text).join('\n');

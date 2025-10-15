@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import SessionCard from './SessionCard';
 
 export default function LeftPanel() {
@@ -22,25 +23,28 @@ export default function LeftPanel() {
   };
 
   return (
-    <div className="fixed left-0 top-16 bottom-0 w-72 bg-white border-r border-gray-200 overflow-y-auto">
-      <div className="p-4">
-        <h2 className="text-lg font-semibold mb-4">Research Sessions</h2>
+    <div className='fixed left-0 top-16 bottom-0 w-72 bg-white border-r border-gray-200 overflow-y-auto'>
+      <div className='p-4'>
+        <h2 className='text-lg font-semibold mb-4'>Research Sessions</h2>
 
         {loading ? (
-          <div className="space-y-3">
+          <div className='space-y-3'>
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-24 bg-gray-100 rounded-lg animate-pulse"></div>
+              <div
+                key={i}
+                className='h-24 bg-gray-100 rounded-lg animate-pulse'
+              ></div>
             ))}
           </div>
         ) : sessions.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500 mb-4">No research sessions yet</p>
-            <a href="/research/new" className="text-primary hover:underline">
+          <div className='text-center py-8'>
+            <p className='text-gray-500 mb-4'>No research sessions yet</p>
+            <Link href='/research/new' className='text-primary hover:underline'>
               Create New Research
-            </a>
+            </Link>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className='space-y-2'>
             {sessions.map(session => (
               <SessionCard key={session.id} session={session} />
             ))}

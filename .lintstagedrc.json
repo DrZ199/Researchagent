@@ -1,0 +1,5 @@
+{
+  "*.{js,jsx,ts,tsx}": ["eslint --fix --max-warnings=20", "prettier --write"],
+  "*.{json,md,css}": ["prettier --write"],
+  "package*.json": ["npm audit --audit-level=high"]
+}
